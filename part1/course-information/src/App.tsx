@@ -1,31 +1,28 @@
-interface HeaderProps {
-  course_name : string;
-};
-
-interface PartProps {
+interface Part {
   name : string;
   exercises: number;
 };
 
-interface ContentProps {
-  content: Array<PartProps>;
-}
-
-interface TotalProps {
-  total: number;
+interface Course {
+  name : string;
+  parts : Array<Part>;
 };
 
-const Header = ({course_name} : HeaderProps) => {
+interface CourseObject {
+  course : Course;
+};
+
+const Header = ({course} : CourseObject) => {
 
   return(
     <>
-      <h1>{course_name}</h1>
+      <h1>{course.name}</h1>
     </>
   );
 
 };
 
-const Part = ({name, exercises} : PartProps) => {
+const Part = ({name, exercises } : Part) => {
   
   return(
 
@@ -33,63 +30,63 @@ const Part = ({name, exercises} : PartProps) => {
       <p>{name}: {exercises}</p>
     </>
 
-  )
+  );
 
-}
+};
 
-const Content = ({content}: ContentProps) => {
+const Content = ({ course: {parts} }: CourseObject) => {
 
   return(
     <>
-      {content.map( (part) => {
-        return <Part name = {part.name} exercises={part.exercises} />
-        }
-      )}
+      {parts.map( part => <Part name = {part.name} exercises={part.exercises} />)}
     </>
-  )
+  );
 
-}
+};
 
-const Total = ({total}: TotalProps) => {
+const Total = ({ course: {parts} }: CourseObject) => {
+  let total = 0;
+
+  parts.forEach(part => {
+    total += part.exercises;
+  });
+
+
   return(
     <>
       <p>Number of exercises: {total}</p>
     </>
-  )
-}
+  );
+};
 
 const App = () => {
-  const course = 'Half Stack application development'
-  const content = [
-    {
-      name: 'Fundamentals of React',
-      exercises: 10
-    },
+  const course = {
+    name : 'Half Stack application development',
+    parts: [
+      {
+        name: 'Fundamentals of React',
+        exercises: 10
+      },
 
-    {
-      name: 'Using props to pass data',
-      exercises: 7
-    },
+      {
+        name: 'Using props to pass data',
+        exercises: 7
+      },
 
-    {
-      name: 'State of a component',
-      exercises: 14
-    },
-  ]
-
-  let total = 0;
-
-  content.forEach(element => {
-    total += element.exercises;
-  });
+      {
+        name: 'State of a component',
+        exercises: 14
+      },
+    ]
+  };
 
   return (
     <div>
-      <Header course_name={course} />
-      <Content content={content}/>
-      <Total total={total} />
+      <Header course={course} />
+      <Content course={course}/>
+      <Total course={course} />
     </div>
-  )
-}
+  );
+};
 
-export default App
+export default App;
