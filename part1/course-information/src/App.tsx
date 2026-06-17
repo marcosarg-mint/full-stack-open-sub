@@ -7,6 +7,9 @@ interface PartProps {
   exercises: number;
 };
 
+interface ContentProps {
+  content: Array<PartProps>;
+}
 
 interface TotalProps {
   total: number;
@@ -22,7 +25,7 @@ const Header = ({course_name} : HeaderProps) => {
 
 };
 
-const Content = ({name, exercises} : PartProps) => {
+const Part = ({name, exercises} : PartProps) => {
   
   return(
 
@@ -34,31 +37,57 @@ const Content = ({name, exercises} : PartProps) => {
 
 }
 
+const Content = ({content}: ContentProps) => {
+
+  return(
+    <>
+      {content.map( (part) => {
+        return <Part name = {part.name} exercises={part.exercises} />
+        }
+      )}
+    </>
+  )
+
+}
+
 const Total = ({total}: TotalProps) => {
   return(
     <>
       <p>Number of exercises: {total}</p>
     </>
-
   )
 }
 
 const App = () => {
   const course = 'Half Stack application development'
-  const part1 = 'Fundamentals of React'
-  const exercises1 = 10
-  const part2 = 'Using props to pass data'
-  const exercises2 = 7
-  const part3 = 'State of a component'
-  const exercises3 = 14
+  const content = [
+    {
+      name: 'Fundamentals of React',
+      exercises: 10
+    },
+
+    {
+      name: 'Using props to pass data',
+      exercises: 7
+    },
+
+    {
+      name: 'State of a component',
+      exercises: 14
+    },
+  ]
+
+  let total = 0;
+
+  content.forEach(element => {
+    total += element.exercises;
+  });
 
   return (
     <div>
       <Header course_name={course} />
-      <Content name={part1} exercises={exercises1} />
-      <Content name={part2} exercises={exercises2} />
-      <Content name={part3} exercises={exercises3} />
-      <Total total={exercises1+exercises2+exercises3} />
+      <Content content={content}/>
+      <Total total={total} />
     </div>
   )
 }
