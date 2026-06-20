@@ -1,0 +1,78 @@
+h1{
+    font-family: Helvetica, Arial, sans-serif;
+    color: beige;
+}
+
+h2{
+    font-family: Helvetica, Arial, sans-serif;
+    color: beige;
+}
+
+p{
+    font-family: Helvetica, Arial, sans-serif;
+    color: beige;
+}
+
+table{
+    margin-right: auto;
+    margin-left: auto;
+    background-color: rgb(216, 214, 243);
+    border-radius: 0.2em;
+    box-shadow: 1em;
+}
+
+td{
+    font-family: Helvetica, Arial, sans-serif;
+    color: beige;
+    padding-left: 1em;
+    padding-right: 1em;
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+}
+
+button{
+    font-family: Helvetica, Arial, sans-serif;
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+    border-color: beige;
+    border-radius: 0.2em;
+    border-width: 0.1em;
+    transform: scale(1.2, 1.2);
+    color: black;
+}
+
+.good {
+    color: green;
+}
+
+.neutral{
+    color:rgb(238, 161, 18);
+}
+
+.bad {
+    color:red;
+}
+
+.total{
+    color: black;
+}
+
+.good-bttn{
+    background-color: rgb(19, 153, 19);
+}
+
+.neutral-bttn {
+    background-color: rgb(238, 161, 18);
+}
+
+.bad-bttn{
+    background-color: red;
+}
+
+#stats-feedback{
+    text-align: center;
+}
+
+#stats-analytics{
+    text-align: center;
+}
